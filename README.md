@@ -65,7 +65,7 @@ If you're getting an `UnauthorizedAccess` error when using `npm`, you can run th
 real-estate-searcher/
 ├── .github/
 │   └── workflows/
-│       └── deploy.yml             # GitHub Actions deployment workflow
+│       └── deploy.yml              # GitHub Actions deployment workflow
 ├── src/
 │   ├── app/
 │   │   ├── details/                # Details component
