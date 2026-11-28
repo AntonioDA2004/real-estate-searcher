@@ -31,6 +31,11 @@ export class DetailsComponent {
     });
   }
   submitApplication() { // POST Simulation
+    if (this.applyForm.invalid) {
+      this.applyForm.markAllAsTouched();
+      return;
+    }
+
     this.isLoading = true;
     this.isSuccessful = false;
     this.isError = false;

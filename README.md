@@ -2,20 +2,21 @@
 
 This is an Angular project that demonstrates key functionalities, including:  
 
-- 🔍 **Search by Location** – Users can filter results based on location.  
-- 🗄 **JSON Database Connection** – The project is connected to a JSON-based database for dynamic data handling.  
-- 📝 **Form Integration** – A functional form is included for user interaction.  
+- 🔍 **Search by Location** – Users can filter results based on location.
+- 🗄 **Static JSON Data Handling** – The project fetches property listings from a local JSON file (`src/assets/db.json`) for seamless static deployment.
+- 📝 **Form Integration** – A functional form with client-side validation is included for user interaction.
+
+## 🌐 Live Demo
+
+Check out the live application deployed on GitHub Pages:  
+👉 **[https://antonioda2004.github.io/real-estate-searcher/](https://antonioda2004.github.io/real-estate-searcher/)**
 
 ## 🚀 Features  
 
 ✅ Search functionality with location-based filtering.  
-✅ Data persistence using a JSON database.  
+✅ Dynamic property listing and detail views powered by a static JSON dataset.  
+✅ Form validation with error messages for invalid or empty inputs.  
 ✅ A form to simulate user input collection and process submissions.
-
-## 🚀 Future Features
- 
-✅ If the form has invalid values, an error will be displayed.  
-✅ Online demo.
 
 ## ⚙️ Prerequisites
 
@@ -28,12 +29,12 @@ Install Node.js (which includes npm) by downloading it from [Node.js official we
 Install Angular CLI globally using npm:
 `npm install -g @angular/cli`
 
-### JSON Server
+### JSON Server (optional)
 Install JSON Server globally using npm:
  `npm install -g json-server`
 
 ### Troubleshooting
-If you're getting an UnauthorizedAccess error when using `npm`, you can run the following command:
+If you're getting an `UnauthorizedAccess` error when using `npm`, you can run the following command:
 `Set-ExecutionPolicy RemoteSigned –Scope Process`
 
 
@@ -54,53 +55,56 @@ If you're getting an UnauthorizedAccess error when using `npm`, you can run the 
 
 ## 🏗 Tech Stack  
 
-- **Angular** (Latest Version)  
+- **Angular** 
 - **TypeScript**  
-- **JSON Server** for mock database
+- **GitHub Pages & GitHub Actions** for automated CI/CD deployment
   
 ## 📂 Project Structure  
 
 ```
 real-estate-searcher/
-│-- src/
-│   │-- app/
-│   │   │-- details/               # Details component
-│   │   │-- home/                  # Home component
-│   │   │-- housing-location/      # Housing location component
-│   │   │-- app.component.css      # Component styles
-│   │   │-- app.component.html     # Component HTML file
-│   │   │-- app.component.ts       # Root component logic
-│   │   │-- app.config.ts          # App configuration
-│   │   │-- housing.service.ts     # Service for housing data
-│   │   │-- housinglocation.ts     # Model for housing locations
-│   │   │-- routes.ts              # Application routes
-│   │-- assets/                    # Static assets
-│   │-- favicon.ico                # Favicon icon
-│   │-- index.html                 # Main HTML file
-│   │-- main.ts                    # Entry point of the app
-│   │-- styles.css                 # Global styles
-│-- angular.json                   # Angular configuration
-│-- db.json                        # JSON database file
-│-- package-lock.json              # Lock file for dependencies
-│-- package.json                   # Dependencies & scripts
-│-- tsconfig.app.json              # TypeScript configuration
-│-- tsconfig.json                  # TypeScript base configuration
+├── .github/
+│   └── workflows/
+│       └── deploy.yml             # GitHub Actions deployment workflow
+├── src/
+│   ├── app/
+│   │   ├── details/                # Details component
+│   │   ├── home/                   # Home component
+│   │   ├── housing-location/       # Housing location component
+│   │   ├── app.component.css       # Component styles
+│   │   ├── app.component.html      # Component HTML file
+│   │   ├── app.component.ts        # Root component logic
+│   │   ├── app.config.ts           # App configuration
+│   │   ├── housing.service.ts      # Service for housing data
+│   │   ├── housinglocation.ts      # Model for housing locations
+│   │   └── routes.ts               # Application routes
+│   ├── assets/
+│   │   └── db.json                 # Static JSON dataset
+│   ├── favicon.ico                 # Favicon icon
+│   ├── index.html                  # Main HTML file
+│   ├── main.ts                     # Entry point of the app
+│   └── styles.css                  # Global styles
+├── angular.json                    # Angular configuration
+├── db.json                         # Root JSON database (for optional json-server use)
+├── package-lock.json               # Lock file for dependencies
+├── package.json                    # Dependencies & scripts
+├── tsconfig.app.json               # TypeScript configuration
+└── tsconfig.json                   # TypeScript base configuration
 ```
 
 ## 📌 Usage  
 
 - Use the **search bar** to filter results by location.  
-- The **form** allows users to submit data, which is processed dynamically.  
-- The app fetches data from a **JSON database**, simulating a real backend.  
+- Click **Learn More** on any property card to view full details and submit an application form.
+- The app fetches data directly from `assets/db.json`, allowing it to run both locally with `ng serve` and statically on GitHub Pages without requiring a separate backend server.
 
-## 🔗 JSON Server  
+## 🗄 Data Structure
 
-To run the JSON server, use:  
-`json-server --watch db.json --port 3000`
+The application reads property listings directly from `src/assets/db.json` by default.
 
-Example `db.json` structure:  
+Example `db.json` structure:
 
-```
+```json
 {  
   "locations": [
      {
@@ -116,6 +120,12 @@ Example `db.json` structure:
   ]
 }  
 ```
+
+## 🔗 Optional JSON Server
+
+If you wish to switch `HousingService` back to a local mock REST API, run `json-server` against the root `db.json` file in a separate terminal in parallel with `ng serve`:
+
+`json-server --watch db.json --port 3000`
 
 ## 🤝 Contributing  
 

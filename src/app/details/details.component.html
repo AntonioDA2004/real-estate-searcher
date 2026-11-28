@@ -17,12 +17,21 @@
         <form [formGroup]="applyForm" (submit)="submitApplication()">
             <label for="first-name">First Name</label>
             <input id="first-name" type="text" formControlName="firstName" [readonly]="isLoading"/>
+            <p *ngIf="applyForm.get('firstName')?.invalid && applyForm.get('firstName')?.touched" class="error-message">
+                First name is required.
+            </p>
 
             <label for="last-name">Last Name</label>
             <input id="last-name" type="text" formControlName="lastName" [readonly]="isLoading"/>
+            <p *ngIf="applyForm.get('lastName')?.invalid && applyForm.get('lastName')?.touched" class="error-message">
+                Last name is required.
+            </p>
 
             <label for="email">Email</label>
             <input id="email" type="email" formControlName="email" [readonly]="isLoading"/>
+            <p *ngIf="applyForm.get('email')?.invalid && applyForm.get('email')?.touched" class="error-message">
+                Please enter a valid email address.
+            </p>
 
             <div id="applynow-post-container">
                 <button type="submit" class="primary" id="applynow">Apply now</button>

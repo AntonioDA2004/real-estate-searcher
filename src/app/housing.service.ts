@@ -10,16 +10,17 @@ export class HousingService {
 
   readonly baseUrl = 'https://angular.dev/assets/images/tutorials/common';
 
-  url = 'http://localhost:3000/locations';
-  
+  url = 'assets/db.json';
+
   async getAllHousingLocations(): Promise<HousingLocation[]> {
     const data = await fetch(this.url);
-    return (await data.json()) ?? [];
+    const json = await data.json();
+    return json.locations ?? [];
   }
 
   async getHousingLocationById(id: number): Promise<HousingLocation | undefined> {
-    const data = await fetch(`${this.url}/${id}`);
-    return (await data.json()) ?? {};
+    const locations = await this.getAllHousingLocations();
+    return locations.find(location => location.id === id);
   }
 
   submitApplication(firstName: string, lastName: string, email: string) {

@@ -1,9 +1,9 @@
 .listing-photo {
-    height: 600px;
-    width: 50%;
-    object-fit: cover;
-    border-radius: 30px;
-    float: right;
+  height: 600px;
+  width: 50%;
+  object-fit: cover;
+  border-radius: 30px;
+  float: right;
 }
 .listing-heading {
   font-size: 48pt;
@@ -11,7 +11,7 @@
   margin-bottom: 15px;
 }
 .listing-location::before {
-  content: url('/assets/location-pin.svg') / '';
+  content: url('../../assets/location-pin.svg') / '';
 }
 .listing-location {
   font-size: 24pt;
@@ -89,4 +89,13 @@ input {
 }
 #applynow {
   height: 40px;
+}
+.error-message {
+  color: #e53935;
+  font-size: 0.9rem;
+  margin-top: -10px;
+  margin-bottom: 12px;
+}
+input.ng-invalid.ng-touched {
+  border-bottom: 2px solid #e53935;
 }
