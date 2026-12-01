@@ -1,4 +1,4 @@
-import {Component, inject} from '@angular/core';
+import {Component, ElementRef, inject, ViewChild} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {ActivatedRoute} from '@angular/router';
 import {HousingService} from '../housing.service';
@@ -15,6 +15,7 @@ import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/
 export class DetailsComponent {
   route: ActivatedRoute = inject(ActivatedRoute);
   housingService = inject(HousingService);
+  @ViewChild('applicationStatusDialog') applicationStatusDialog!: ElementRef<HTMLDialogElement>;
   housingLocation: HousingLocation | undefined;
   isLoading = false;
   isSuccessful = false;
@@ -39,6 +40,7 @@ export class DetailsComponent {
     this.isLoading = true;
     this.isSuccessful = false;
     this.isError = false;
+    this.applicationStatusDialog.nativeElement.showModal();
 
     this.housingService.submitApplication(
       this.applyForm.value.firstName ?? '',
@@ -55,5 +57,14 @@ export class DetailsComponent {
       } else {
         this.isError = true;
       }
-    }, 2000);  }
+    }, 2000);
+  }
+
+  dismissApplicationStatus() {
+    this.applicationStatusDialog.nativeElement.close();
+  }
+
+  preventDialogClose(event: Event) {
+    event.preventDefault();
+  }
 }

@@ -34,31 +34,29 @@
             </p>
 
             <div id="applynow-post-container">
-                <button type="submit" class="primary" id="applynow">Apply now</button>
-                <div id="post-pics-container">
-                    <div *ngIf="isLoading" id="espera">
-                        <img src="assets/loading.gif" alt="Loading..." id="esperagif" />
-                    </div>
-                    <div *ngIf="isSuccessful" id="successful">
-                        <img src="assets/successful.png" alt="Success!" id="successpng" />
-                    </div>
-                    <div *ngIf="isError" id="error">
-                        <img src="assets/error.png" alt="Error" id="errorpng" />
-                    </div>
-                </div>
-            </div>
-
-            <div id="post-text-container">
-                <div *ngIf="isLoading" id="espera-text">
-                    <p id="esperatext">Please wait while we process your application...</p>
-                </div>
-                <div *ngIf="isSuccessful" id="succesful-text">
-                    <p id="succesfultext">Your application has been submitted successfully!</p>
-                </div>
-                <div *ngIf="isError" id="error-text">
-                    <p id="errortext">There was an error submitting your application.</p>
-                </div>
+                <button type="submit" class="primary" id="applynow" [disabled]="isLoading">Apply now</button>
             </div>
         </form>
     </section>
 </article>
+
+<dialog #applicationStatusDialog class="application-status-dialog" aria-labelledby="application-status-title"
+        (cancel)="preventDialogClose($event)">
+    <div *ngIf="isLoading" class="application-status" aria-live="polite">
+        <img src="assets/loading.gif" alt="" class="application-status-image" />
+        <h2 id="application-status-title">Submitting your application</h2>
+        <p>Please wait while we process your application...</p>
+    </div>
+    <div *ngIf="isSuccessful" class="application-status" aria-live="polite">
+        <img src="assets/successful.png" alt="" class="application-status-image" />
+        <h2 id="application-status-title">Application submitted</h2>
+        <p>Your application has been submitted successfully!</p>
+        <button type="button" class="primary" (click)="dismissApplicationStatus()">OK</button>
+    </div>
+    <div *ngIf="isError" class="application-status" aria-live="polite">
+        <img src="assets/error.png" alt="" class="application-status-image" />
+        <h2 id="application-status-title">Application not submitted</h2>
+        <p>There was an error submitting your application.</p>
+        <button type="button" class="primary" (click)="dismissApplicationStatus()">OK</button>
+    </div>
+</dialog>

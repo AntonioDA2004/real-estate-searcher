@@ -67,28 +67,45 @@ input {
   display: flex;
   flex-direction: row;
 }
-#post-pics-container {
-  align-content: center;
+.application-status-dialog {
+  box-sizing: border-box;
+  width: min(420px, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  margin: auto;
+  padding: clamp(16px, 5vw, 32px);
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, .25);
+  text-align: center;
 }
-#post-text-container {
-  margin-top: 10px;
+.application-status-dialog::backdrop {
+  background: rgba(0, 0, 0, .55);
 }
-#espera, #successful, #error {
+.application-status {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: clamp(12px, 4vw, 16px);
 }
-#esperagif, #successpng, #errorpng {
-  height: 20px;
-  width: 20px;
-  margin-left: 10px;
-  margin-right: 10px;
+.application-status h2 {
+  font-size: clamp(1.2rem, 5vw, 1.5rem);
 }
-#esperatext, #successfultext, #errortext {
-  margin-left: 5px;
+.application-status p {
+  line-height: 1.5;
+}
+.application-status-image {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
 }
 #applynow {
   height: 40px;
+}
+.primary:disabled {
+  cursor: not-allowed;
+  opacity: .65;
 }
 .error-message {
   color: #e53935;
